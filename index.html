@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transducers Quiz Pro</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-microchip"></i>
+                <span>Transducers Pro</span>
+            </div>
+            <button class="theme-toggle" id="theme-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-sun" id="theme-icon"></i>
+            </button>
+        </header>
+
+        <!-- Start Screen -->
+        <main id="start-screen" class="screen active">
+            <div class="glass-card start-card">
+                <div class="icon-wrapper bounce">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h1>Transducers Quiz Pro</h1>
+                <p>Test your knowledge on transducers, sensors, and electronic measurements.</p>
+                <div class="stats-preview">
+                    <div class="stat-badge">
+                        <i class="fa-solid fa-list-check"></i> 10 Questions
+                    </div>
+                    <div class="stat-badge">
+                        <i class="fa-regular fa-clock"></i> 15s / Q
+                    </div>
+                    <div class="stat-badge highlight" id="home-high-score">
+                        <i class="fa-solid fa-trophy"></i> High Score: 0%
+                    </div>
+                </div>
+                <button class="primary-btn glow-effect" id="start-btn">
+                    <span>Start Challenge</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <div class="keyboard-hint">
+                    <i class="fa-regular fa-keyboard"></i> Use keys 1-4 to answer
+                </div>
+            </div>
+        </main>
+
+        <!-- Quiz Screen -->
+        <main id="quiz-screen" class="screen">
+            <div class="glass-card quiz-card">
+                <div class="quiz-header">
+                    <div class="progress-container">
+                        <div class="progress-text">
+                            <span id="question-number">Question 1/10</span>
+                            <span id="score-live">Score: 0</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="progress-bar"></div>
+                        </div>
+                    </div>
+                    <div class="timer-container" id="timer-container">
+                        <svg class="timer-svg" viewBox="0 0 100 100">
+                            <circle class="timer-circle-bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="timer-circle-path" id="timer-path" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <div class="timer-text" id="time-left">15</div>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <h2 id="question-text">Loading question...</h2>
+                </div>
+
+                <div class="options-grid" id="options-container">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- End Screen -->
+        <main id="end-screen" class="screen">
+            <div class="glass-card result-card">
+                <div class="result-icon-wrapper" id="result-icon">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h1 id="result-title">Quiz Completed!</h1>
+                <h2 id="final-score-text" class="gradient-text">100%</h2>
+                <div class="new-high-score-badge" id="new-high-score-badge" style="display: none;">
+                    NEW HIGH SCORE! 🎉
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-box">
+                        <i class="fa-solid fa-check correct-color"></i>
+                        <span class="summary-label">Correct</span>
+                        <span class="summary-value" id="summary-correct">8</span>
+                    </div>
+                    <div class="summary-box">
+                        <i class="fa-solid fa-xmark wrong-color"></i>
+                        <span class="summary-label">Wrong</span>
+                        <span class="summary-value" id="summary-wrong">2</span>
+                    </div>
+                    <div class="summary-box">
+                        <i class="fa-solid fa-bolt warning-color"></i>
+                        <span class="summary-label">Accuracy</span>
+                        <span class="summary-value" id="summary-accuracy">80%</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="secondary-btn" id="review-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i> Review Answers
+                    </button>
+                    <button class="primary-btn glow-effect" id="restart-btn">
+                        <i class="fa-solid fa-rotate-right"></i> Restart Quiz
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Review Screen -->
+        <main id="review-screen" class="screen">
+            <div class="glass-card review-card">
+                <div class="review-header">
+                    <h2>Review Answers</h2>
+                    <button class="icon-btn" id="close-review-btn">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="review-list" id="review-list">
+                    <!-- Reviewed questions injected via JS -->
+                </div>
+                <div class="action-buttons">
+                    <button class="primary-btn glow-effect" id="review-restart-btn">
+                        <i class="fa-solid fa-rotate-right"></i> Play Again
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Confetti JS -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- App Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
